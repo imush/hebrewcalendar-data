@@ -23,6 +23,15 @@ def java_str(s: str) -> str:
     return '"' + s.replace("\\", "\\\\").replace('"', r'\"') + '"'
 
 
+def javadoc_text(s: str) -> str:
+    """Javadoc body text -- escapes the two characters HTML reserves.
+
+    A bare '&' or '<' in a doc comment makes javadoc warn about invalid input
+    and plant a diagnostic marker in the documentation it generates.
+    """
+    return s.replace("&", "&amp;").replace("<", "&lt;")
+
+
 def emit_translated_enum(class_name: str, source: str, javadoc: str) -> str:
     """Emit a simple 4-lang name enum.
 
@@ -32,7 +41,7 @@ def emit_translated_enum(class_name: str, source: str, javadoc: str) -> str:
     """
     data = load(source)
     lines = [JAVA_BANNER, "package net.hebrewcalendar.data;", ""]
-    lines.append(f"/** {javadoc} */")
+    lines.append(f"/** {javadoc_text(javadoc)} */")
     lines.append(f"public enum {class_name} {{")
     items = list(data.items())
     for i, (key, v) in enumerate(items):

@@ -5,7 +5,7 @@
 
 package net.hebrewcalendar.data;
 
-/** The four special Shabbat maftirs read on the Shabbatot before/around Purim & Nisan. */
+/** The four special Shabbat maftirs read on the Shabbatot before/around Purim &amp; Nisan. */
 public enum SpecialMaftir {
     SHEKALIM("SHEKALIM", "Shekalim", "שקלים", "Шкалим", "Chekalim"),
     ZACHOR("ZACHOR", "Zachor", "זכור", "Захор", "Zachor"),
